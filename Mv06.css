@@ -1,0 +1,398 @@
+/* =========================================================
+   PRIVÉ - MOVIE VIEW PAGE OVERRIDES
+   Use after the existing base CSS
+   ========================================================= */
+
+.pr-movie-view{
+  width:100%;
+}
+
+/* =========================================================
+   HERO / PLAYER
+   ========================================================= */
+
+.pr-movie-hero{
+  position:relative;
+}
+
+.pr-movie-hero .pr-series-hero__media{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  background:#05070c;
+  min-height:86vh;
+}
+
+.pr-movie-hero .pr-series-hero__banner{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+  position:relative;
+  z-index:0;
+  transition:transform .45s ease, filter .45s ease, opacity .45s ease;
+  will-change:transform, filter, opacity;
+}
+
+.pr-movie-hero__blur{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  opacity:0;
+  background:rgba(0,0,0,.12);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  transition:opacity .45s ease;
+  pointer-events:none;
+}
+
+.pr-series-hero__fade{
+  position:absolute;
+  inset:auto 0 0 0;
+  height:72%;
+  z-index:2;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,
+      rgba(13,22,36,.96) 0%,
+      rgba(13,22,36,.88) 10%,
+      rgba(13,22,36,.62) 22%,
+      rgba(13,22,36,.28) 40%,
+      rgba(13,22,36,.10) 58%,
+      rgba(13,22,36,0) 78%),
+    linear-gradient(180deg,
+      rgba(13,22,36,0) 0%,
+      rgba(13,22,36,.04) 16%,
+      rgba(13,22,36,.20) 36%,
+      rgba(13,22,36,.64) 72%,
+      rgba(13,22,36,.96) 100%);
+  opacity:1;
+}
+
+.pr-movie-player-wrap{
+  position:absolute;
+  left:clamp(10px, 2vw, 25px);
+  right:clamp(10px, 2vw, 25px);
+  top:clamp(10px, 2vw, 25px);
+  bottom:clamp(118px, 15vw, 145px);
+  z-index:3;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  transform:translateY(16px) scale(.99);
+  pointer-events:none;
+  transition:opacity .45s ease, transform .45s ease;
+}
+
+.pr-movie-player{
+  width:min(980px, 100%);
+  aspect-ratio:16/9;
+  border-radius:18px;
+  overflow:hidden;
+  background:#000;
+  box-shadow:
+    0 18px 55px rgba(0,0,0,.60),
+    0 0 0 1px rgba(255,255,255,.08);
+}
+
+.pr-movie-player__iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+  background:#000;
+}
+
+.pr-movie-hero.is-playing .pr-movie-player-wrap{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  pointer-events:auto;
+}
+
+.pr-movie-hero.is-playing .pr-movie-hero__blur{
+  opacity:1;
+}
+
+.pr-movie-hero.is-playing .pr-series-hero__banner{
+  filter:blur(14px) brightness(.40);
+  transform:scale(1.06);
+  opacity:.92;
+}
+
+.pr-movie-hero.is-playing .pr-series-hero__fade{
+  opacity:1;
+}
+
+.pr-movie-hero.is-playing .pr-series-hero__logo,
+.pr-movie-hero.is-playing .pr-series-hero__actions,
+.pr-movie-hero.is-playing .pr-hero-meta{
+  position:relative;
+  z-index:5;
+}
+
+.pr-btn--watch.is-active{
+  box-shadow:0 0 0 2px rgba(255,255,255,.12), 0 14px 30px rgba(0,0,0,.28);
+  transform:translateY(-1px);
+}
+
+@media (min-width: 1024px){
+  .pr-movie-player-wrap{
+    left:25px;
+    right:25px;
+    top:25px;
+    bottom:145px;
+  }
+
+  .pr-movie-player{
+    width:min(960px, 100%);
+    border-radius:18px;
+  }
+}
+
+@media (max-width: 1023px){
+  .pr-movie-hero .pr-series-hero__media{
+    min-height:90svh;
+  }
+
+  .pr-movie-player-wrap{
+    left:14px;
+    right:14px;
+    top:14px;
+    bottom:124px;
+  }
+
+  .pr-movie-player{
+    width:100%;
+    border-radius:16px;
+  }
+}
+
+@media (max-width: 767px){
+  .pr-movie-hero .pr-series-hero__media{
+    min-height:100svh;
+  }
+
+  .pr-movie-player-wrap{
+    left:12px;
+    right:12px;
+    top:12px;
+    bottom:116px;
+  }
+
+  .pr-movie-player{
+    width:100%;
+    border-radius:14px;
+  }
+}
+
+@media (max-width: 520px){
+  .pr-movie-player-wrap{
+    left:10px;
+    right:10px;
+    top:10px;
+    bottom:112px;
+  }
+}
+
+/* =========================================================
+   MOVIE PARTS
+   ========================================================= */
+
+.pr-parts-section{
+  margin-top:26px;
+  padding:0;
+}
+
+.pr-parts-section .pr-section__head{
+  display:none !important;
+}
+
+.pr-movie-parts-track{
+  display:flex;
+  gap:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:8px 0 14px;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:50%;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  perspective:1200px;
+}
+
+.pr-movie-parts-track::-webkit-scrollbar{
+  width:0;
+  height:0;
+  display:none;
+}
+
+.pr-movie-part-card{
+  position:relative;
+  flex:0 0 clamp(260px, 66vw, 460px);
+  aspect-ratio:5/8;
+  border-radius:18px;
+  overflow:hidden;
+  scroll-snap-align:center;
+  scroll-snap-stop:always;
+  background:#0d1118;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 10px 24px rgba(0,0,0,.28);
+  transform:translateY(10%) scale(.88);
+  opacity:.58;
+  margin-right:-22%;
+  transition:transform .28s ease, opacity .28s ease, box-shadow .28s ease, border-color .28s ease, filter .28s ease;
+  z-index:1;
+  isolation:isolate;
+}
+
+.pr-movie-part-card:last-child{
+  margin-right:0;
+}
+
+.pr-movie-part-card.is-active{
+  transform:translateY(0) scale(.96);
+  opacity:1;
+  box-shadow:0 24px 64px rgba(0,0,0,.60);
+  border-color:rgba(255,255,255,.14);
+  z-index:4;
+  filter:saturate(1.04);
+}
+
+.pr-movie-part-card.is-current{
+  z-index:5;
+}
+
+.pr-movie-part-card__img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+
+.pr-movie-part-card__overlay{
+  position:absolute;
+  inset:auto 0 0 0;
+  height:48%;
+  z-index:1;
+  background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.30) 35%, rgba(0,0,0,.90) 100%);
+}
+
+.pr-movie-part-card__badge{
+  position:absolute;
+  top:10px;
+  left:10px;
+  z-index:3;
+  padding:5px 10px;
+  border-radius:999px;
+  background:rgba(0,0,0,.72);
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.2px;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+
+.pr-movie-part-card__body{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:3;
+  padding:12px 12px 14px;
+}
+
+.pr-movie-part-card__title{
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.2;
+  text-shadow:0 2px 8px rgba(0,0,0,.55);
+}
+
+.pr-movie-part-card:not(.is-active)::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(0,0,0,.06) 0%, rgba(0,0,0,.16) 34%, rgba(0,0,0,.34) 100%);
+  z-index:2;
+  pointer-events:none;
+}
+
+@media (min-width: 768px){
+  .pr-movie-part-card{
+    flex-basis:48%;
+    margin-right:-20%;
+  }
+}
+
+@media (max-width: 767px){
+  .pr-movie-parts-track{
+    padding-left:0;
+    padding-right:0;
+    scroll-padding-inline:0;
+  }
+
+  .pr-movie-part-card{
+    flex-basis:82%;
+    margin-right:-26%;
+    border-radius:16px;
+    transform:translateY(10%) scale(.90);
+  }
+
+  .pr-movie-part-card.is-active{
+    transform:translateY(0) scale(.96);
+  }
+}
+
+@media (max-width: 520px){
+  .pr-movie-part-card{
+    flex-basis:86%;
+    margin-right:-28%;
+  }
+
+  .pr-movie-part-card__badge{
+    top:8px;
+    left:8px;
+    font-size:10px;
+    padding:4px 9px;
+  }
+
+  .pr-movie-part-card__title{
+    font-size:12px;
+  }
+}
+
+/* =========================================================
+   EMPTY STATE SAFETY
+   ========================================================= */
+
+.pr-movie-view .pr-parts-section.pr-is-hidden,
+.pr-movie-view .pr-trailers-section.pr-is-hidden,
+.pr-movie-view .pr-soundtrack-section.pr-is-hidden,
+.pr-movie-view .pr-cast-section.pr-is-hidden,
+.pr-movie-view .pr-news-section.pr-is-hidden,
+.pr-movie-view .pr-related-section.pr-is-hidden{
+  display:none !important;
+}
+
+/* =========================================================
+   SMALL POLISH
+   ========================================================= */
+
+.pr-movie-view .pr-share-btn{
+  margin-left:-2px;
+}
+
+.pr-movie-view .pr-hero-meta{
+  gap:8px 12px;
+}
+
+.pr-movie-view .pr-hero-meta__dot{
+  opacity:.8;
+}
