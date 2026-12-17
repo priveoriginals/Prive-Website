@@ -1,0 +1,278 @@
+/* =========================================================
+   PRIVÉ - MOVIE VIEW PAGE EXTRA CSS
+   Sirf new / movie-specific styles
+   Existing series CSS already applies
+   ========================================================= */
+
+/* Page scope */
+.pr-movie-view{
+  width:100%;
+}
+
+/* =========================================================
+   HERO + PLAYER
+   ========================================================= */
+
+.pr-movie-hero{
+  position:relative;
+}
+
+.pr-movie-hero .pr-series-hero__media{
+  position:relative;
+  overflow:hidden;
+}
+
+.pr-movie-player{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  opacity:0;
+  transform:scale(.96);
+  pointer-events:none;
+  transition:opacity .35s ease, transform .35s ease;
+}
+
+.pr-movie-player__iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+  background:#000;
+}
+
+.pr-movie-hero.is-playing .pr-movie-player{
+  opacity:1;
+  transform:scale(1);
+  pointer-events:auto;
+}
+
+.pr-movie-hero.is-playing .pr-series-hero__banner{
+  filter:blur(14px) brightness(.34);
+  transform:scale(1.06);
+}
+
+.pr-movie-hero.is-playing .pr-series-hero__fade{
+  opacity:.78;
+}
+
+.pr-movie-hero.is-playing .pr-series-hero__logo,
+.pr-movie-hero.is-playing .pr-series-hero__actions,
+.pr-movie-hero.is-playing .pr-hero-meta{
+  position:relative;
+  z-index:4;
+}
+
+.pr-btn--watch.is-active{
+  box-shadow:0 0 0 2px rgba(255,255,255,.12), 0 14px 30px rgba(0,0,0,.28);
+  transform:translateY(-1px);
+}
+
+/* =========================================================
+   MOVIE PARTS
+   ========================================================= */
+
+.pr-parts-section{
+  margin-top:26px;
+}
+
+/* no title / no arrows area if present accidentally */
+.pr-parts-section .pr-section__head{
+  display:none !important;
+}
+
+.pr-movie-parts-track{
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:6px 0 8px;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+
+.pr-movie-parts-track::-webkit-scrollbar{
+  width:0;
+  height:0;
+  display:none;
+}
+
+.pr-movie-part-card{
+  position:relative;
+  flex:0 0 68%;
+  aspect-ratio:5/8;
+  border-radius:16px;
+  overflow:hidden;
+  scroll-snap-align:center;
+  background:#0d1118;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 10px 24px rgba(0,0,0,.28);
+  transform:translateY(12%) scale(.88);
+  opacity:.58;
+  transition:transform .28s ease, opacity .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+
+.pr-movie-part-card.is-active{
+  transform:translateY(0) scale(1);
+  opacity:1;
+  box-shadow:0 24px 64px rgba(0,0,0,.58);
+  border-color:rgba(255,255,255,.14);
+  z-index:4;
+}
+
+.pr-movie-part-card__img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+
+.pr-movie-part-card__overlay{
+  position:absolute;
+  inset:auto 0 0 0;
+  height:45%;
+  background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.30) 35%, rgba(0,0,0,.88) 100%);
+  z-index:1;
+}
+
+.pr-movie-part-card__badge{
+  position:absolute;
+  top:10px;
+  left:10px;
+  z-index:2;
+  padding:5px 10px;
+  border-radius:999px;
+  background:rgba(0,0,0,.72);
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.2px;
+  backdrop-filter:blur(8px);
+}
+
+.pr-movie-part-card__body{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:2;
+  padding:12px 12px 14px;
+}
+
+.pr-movie-part-card__title{
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.2;
+  text-shadow:0 2px 8px rgba(0,0,0,.55);
+}
+
+/* Dark fade on neighbor cards */
+.pr-movie-part-card:not(.is-active)::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,.18) 40%, rgba(0,0,0,.32) 100%);
+  z-index:1;
+  pointer-events:none;
+}
+
+/* =========================================================
+   WATCH NOW / PLAYER ACTIVE STATE
+   ========================================================= */
+
+.pr-movie-hero.is-playing .pr-btn--watch{
+  filter:saturate(1.02);
+}
+
+.pr-movie-hero.is-playing .pr-series-hero__actions{
+  gap:10px;
+}
+
+.pr-movie-hero.is-playing .pr-series-hero__banner{
+  will-change:transform, filter;
+}
+
+/* =========================================================
+   PARTS VISUAL POSITIONING
+   ========================================================= */
+
+.pr-movie-parts-track .pr-movie-part-card:first-child{
+  margin-left:4px;
+}
+
+.pr-movie-parts-track .pr-movie-part-card:last-child{
+  margin-right:4px;
+}
+
+/* =========================================================
+   DESKTOP
+   ========================================================= */
+
+@media (min-width: 768px){
+  .pr-movie-player{
+    border-radius:0;
+  }
+
+  .pr-movie-part-card{
+    flex-basis:46%;
+  }
+}
+
+/* =========================================================
+   TABLET / MOBILE
+   ========================================================= */
+
+@media (max-width: 767px){
+  .pr-movie-hero .pr-series-hero__stack{
+    gap:12px;
+  }
+
+  .pr-movie-player{
+    inset:0;
+  }
+
+  .pr-movie-part-card{
+    flex-basis:82%;
+    border-radius:14px;
+    transform:translateY(12%) scale(.90);
+  }
+
+  .pr-movie-part-card.is-active{
+    transform:translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 520px){
+  .pr-movie-part-card{
+    flex-basis:86%;
+  }
+
+  .pr-movie-part-card__badge{
+    top:8px;
+    left:8px;
+    font-size:10px;
+    padding:4px 9px;
+  }
+
+  .pr-movie-part-card__title{
+    font-size:12px;
+  }
+}
+
+/* =========================================================
+   OPTIONAL: HIDE SECTIONS WHEN EMPTY
+   ========================================================= */
+
+.pr-movie-view .pr-parts-section.pr-is-hidden,
+.pr-movie-view .pr-trailers-section.pr-is-hidden,
+.pr-movie-view .pr-soundtrack-section.pr-is-hidden,
+.pr-movie-view .pr-cast-section.pr-is-hidden,
+.pr-movie-view .pr-news-section.pr-is-hidden,
+.pr-movie-view .pr-related-section.pr-is-hidden{
+  display:none !important;
+}
