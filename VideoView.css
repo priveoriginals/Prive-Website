@@ -1,3 +1,4 @@
+
 /* =========================================================
    PRIVÉ VIDEO VIEW PAGE - FULL FINAL CSS
    Replace your current Video View CSS with this entire block
@@ -90,6 +91,7 @@
             rgba(13,22,36,0.60) 45%,
             rgba(13,22,36,1) 100%
         ) border-box;
+    background-clip: padding-box, border-box;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
 }
 
@@ -112,8 +114,8 @@
 
 .pr-video-description{
     margin:0 0 12px;
-    color:rgba(255,255,255,.68); /* dull white */
-    font-size:.84rem;            /* smaller */
+    color:rgba(255,255,255,.68);
+    font-size:.84rem;
     line-height:1.55;
     max-width:100%;
 }
@@ -122,7 +124,7 @@
     display:flex;
     align-items:center;
     gap:10px 12px;
-    flex-wrap:wrap;
+    flex-wrap:nowrap;
     overflow:visible;
     min-width:0;
 }
@@ -169,6 +171,8 @@
     font-size:.84rem;
     color:#E3E7EF;
     min-width:0;
+    white-space:nowrap;
+    overflow:hidden;
 }
 
 .pr-meta-item{
@@ -232,19 +236,19 @@
     margin:0;
     font-size:12px;
     font-weight:500;
-    color:rgba(255,255,255,.72); /* dull white */
+    color:rgba(255,255,255,.72);
 }
 
 .pr-music-credits__grid span{
     font-size:12px;
     font-weight:500;
-    color:rgba(255,255,255,.72); /* dull white */
+    color:rgba(255,255,255,.72);
 }
 
 .pr-music-credits__grid strong{
     font-size:10px;
     font-weight:400;
-    color:rgba(255,255,255,.84); /* light white */
+    color:rgba(255,255,255,.84);
 }
 
 /* ---------- SIDEBAR BLOCKS RESET ---------- */
@@ -362,7 +366,7 @@
 
 .pr-nav-video-title{
     color:#fff;
-    font-size:15px;   /* 3px bigger than content title */
+    font-size:15px;
     font-weight:500;
     line-height:1.25;
     margin-top:2px;
@@ -458,7 +462,8 @@
     place-items:center;
     opacity:0;
     transition:.2s ease;
-    z-index:4; /* above duration */
+    z-index:4;
+    pointer-events:none;
 }
 
 .pr-related-item:hover .pr-related-play{
@@ -489,7 +494,7 @@
 
 .pr-related-video-title{
     color:#fff;
-    font-size:15px;  /* 3px bigger than content title */
+    font-size:15px;
     font-weight:500;
     line-height:1.25;
 }
@@ -567,6 +572,7 @@
     opacity:0;
     transition:.2s ease;
     z-index:4;
+    pointer-events:none;
 }
 
 .pr-latest-card:hover .pr-latest-play{
@@ -597,7 +603,7 @@
 
 .pr-latest-video-title{
     color:#fff;
-    font-size:15px; /* 3px bigger than content title */
+    font-size:15px;
     font-weight:500;
     line-height:1.25;
 }
@@ -678,13 +684,36 @@
 
 /* ---------- TABLET ---------- */
 @media (min-width: 768px) and (max-width: 991px){
+
+    .pr-video-info-row{
+        flex-wrap:nowrap;
+    }
+
+    .pr-channel-box{
+        flex:0 0 auto;
+    }
+
+    .pr-meta-inline{
+        flex:1 1 auto;
+        min-width:0;
+        white-space:nowrap;
+        overflow:hidden;
+    }
+
+    .pr-share-btn{
+        flex:0 0 auto;
+        width:auto;
+        margin-left:auto;
+        margin-top:0;
+    }
+
     .pr-latest-grid{
         grid-template-columns:repeat(4,minmax(0,1fr));
     }
 }
 
 /* ---------- MOBILE ---------- */
-@media (max-width: 991px){
+@media (max-width: 767px){
 
     .pr-video-hero .pr-container{
         padding:0;
@@ -711,30 +740,31 @@
     }
 
     .pr-video-info-row{
-        display:flex;
-        align-items:center;
-        flex-wrap:nowrap;
-        gap:10px;
+        flex-wrap:wrap;
+        gap:10px 10px;
     }
 
     .pr-channel-box{
-        order:1;
         flex:0 0 auto;
+        order:1;
     }
 
     .pr-meta-inline{
         flex:1 1 auto;
         width:auto;
         min-width:0;
+        order:2;
         white-space:nowrap;
         overflow:hidden;
     }
 
     .pr-share-btn{
-        flex:0 0 auto;
-        width:auto;
-        margin-left:auto;
-        margin-top:0;
+        flex:0 0 100%;
+        width:100%;
+        order:3;
+        margin-left:0;
+        margin-top:4px;
+        justify-content:center;
     }
 
     .pr-nav-grid{
@@ -810,8 +840,8 @@
     .pr-nav-content-title,
     .pr-related-content-title,
     .pr-latest-content-title{
-        font-size:11px;
-        font-weight:400;
+        font-size:09px;
+        font-weight:500;
     }
 
     .pr-nav-video-title,
