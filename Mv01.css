@@ -1,0 +1,231 @@
+/* =========================================================
+   PRIVÉ - MOVIE VIEW PAGE EXTRA CSS
+   Sirf naye / movie-specific styles
+   Common series styles already exist
+   ========================================================= */
+
+/* Page scope */
+.pr-movie-view{
+  width:100%;
+}
+
+/* Hero player layer */
+.pr-movie-hero{
+  position:relative;
+}
+
+.pr-movie-hero .pr-series-hero__media{
+  position:relative;
+  overflow:hidden;
+}
+
+.pr-movie-player{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  opacity:0;
+  transform:scale(.96);
+  pointer-events:none;
+  transition:opacity .35s ease, transform .35s ease;
+}
+
+.pr-movie-player__iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+  background:#000;
+}
+
+.pr-movie-hero.is-playing .pr-movie-player{
+  opacity:1;
+  transform:scale(1);
+  pointer-events:auto;
+}
+
+.pr-movie-hero.is-playing .pr-series-hero__banner{
+  filter:blur(10px) brightness(.34);
+  transform:scale(1.06);
+}
+
+.pr-movie-hero.is-playing .pr-series-hero__fade{
+  opacity:.75;
+}
+
+.pr-movie-hero.is-playing .pr-series-hero__logo,
+.pr-movie-hero.is-playing .pr-series-hero__actions,
+.pr-movie-hero.is-playing .pr-hero-meta{
+  position:relative;
+  z-index:4;
+}
+
+/* Watch Now active state */
+.pr-btn--watch.is-active{
+  box-shadow:0 0 0 2px rgba(255,255,255,.12), 0 14px 30px rgba(0,0,0,.28);
+  transform:translateY(-1px);
+}
+
+/* Movie parts section */
+.pr-parts-section{
+  margin-top:26px;
+}
+
+.pr-movie-parts-track{
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:6px 0 8px;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+
+.pr-movie-parts-track::-webkit-scrollbar{
+  width:0;
+  height:0;
+  display:none;
+}
+
+.pr-movie-part-card{
+  position:relative;
+  flex:0 0 62%;
+  aspect-ratio:5/8;
+  border-radius:16px;
+  overflow:hidden;
+  scroll-snap-align:center;
+  background:#0d1118;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 10px 24px rgba(0,0,0,.28);
+  transform:scale(.90);
+  opacity:.55;
+  transition:transform .25s ease, opacity .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.pr-movie-part-card.is-active{
+  transform:scale(1);
+  opacity:1;
+  box-shadow:0 16px 34px rgba(0,0,0,.42);
+  border-color:rgba(255,255,255,.14);
+}
+
+.pr-movie-part-card__img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+
+.pr-movie-part-card__overlay{
+  position:absolute;
+  inset:auto 0 0 0;
+  height:42%;
+  background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.30) 34%, rgba(0,0,0,.88) 100%);
+  z-index:1;
+}
+
+.pr-movie-part-card__badge{
+  position:absolute;
+  top:10px;
+  left:10px;
+  z-index:2;
+  padding:5px 10px;
+  border-radius:999px;
+  background:rgba(0,0,0,.72);
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.2px;
+  backdrop-filter:blur(8px);
+}
+
+.pr-movie-part-card__body{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:2;
+  padding:12px 12px 14px;
+}
+
+.pr-movie-part-card__title{
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.2;
+  text-shadow:0 2px 8px rgba(0,0,0,.55);
+}
+
+/* Parts arrows */
+.pr-parts-section .pr-pager-btn{
+  width:48px;
+  height:48px;
+  font-size:26px;
+  border:2px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.05);
+}
+
+.pr-parts-section .pr-pager-btn:hover:not(:disabled){
+  border-color:rgba(255,255,255,.42);
+}
+
+/* Movie part active scroll feel */
+.pr-movie-parts-track .pr-movie-part-card:nth-child(1){
+  margin-left:4px;
+}
+.pr-movie-parts-track .pr-movie-part-card:last-child{
+  margin-right:4px;
+}
+
+/* Responsive */
+@media (min-width: 768px){
+  .pr-movie-player{
+    border-radius:0;
+  }
+
+  .pr-movie-part-card{
+    flex-basis:42%;
+  }
+}
+
+@media (max-width: 767px){
+  .pr-movie-hero .pr-series-hero__stack{
+    gap:12px;
+  }
+
+  .pr-movie-player{
+    inset:0;
+  }
+
+  .pr-movie-part-card{
+    flex-basis:76%;
+    border-radius:14px;
+  }
+
+  .pr-parts-section .pr-pager-btn{
+    width:46px;
+    height:46px;
+    font-size:24px;
+  }
+}
+
+@media (max-width: 520px){
+  .pr-movie-part-card{
+    flex-basis:82%;
+  }
+
+  .pr-movie-part-card__badge{
+    top:8px;
+    left:8px;
+    font-size:10px;
+    padding:4px 9px;
+  }
+
+  .pr-movie-part-card__title{
+    font-size:12px;
+  }
+}
