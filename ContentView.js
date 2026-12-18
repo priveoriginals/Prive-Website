@@ -1,6 +1,12 @@
 /* =========================================================
    PRIVÉ - SERIES VIEW PAGE JS
-   Complete, metadata-driven, arrow-pagination, smooth render
+   Fixed:
+   - no auto-scroll on load
+   - no auto-scroll on pagination
+   - view-more cast scroll only on click
+   - arrow-only pagination
+   - smooth content transitions
+   - scroll position preserved after in-place updates
    ========================================================= */
 
 (() => {
@@ -9,10 +15,59 @@
   if (!root || !meta) return;
 
   /* ---------------------------------------------------------
-     SMALL STYLE PATCHES (only to fix page-specific behavior)
+     SCROLL SAFETY
+     ---------------------------------------------------------
+     Prevent browser restoring old scroll positions and remove
+     any hash so the page does not jump on load.
   --------------------------------------------------------- */
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  const clearHash = () => {
+    if (window.location.hash && history && history.replaceState) {
+      history.replaceState(null, document.title, window.location.pathname + window.location.search);
+    }
+  };
+
+  const forceTop = () => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  };
+
+  clearHash();
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', forceTop, { once: true });
+  } else {
+    forceTop();
+  }
+
+  window.addEventListener('load', forceTop, { once: true });
+
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) forceTop();
+  });
+
+  /* ---------------------------------------------------------
+     PAGE-SPECIFIC PATCHES
+     --------------------------------------------------------- */
   const patch = document.createElement('style');
   patch.textContent = `
+    .pr-content-view{
+      overflow-anchor:none;
+    }
+
+    .pr-content-view .pr-section,
+    .pr-content-view .pr-episode-list,
+    .pr-content-view .pr-news-list,
+    .pr-content-view .pr-trailer-grid,
+    .pr-content-view .pr-soundtrack-track,
+    .pr-content-view .pr-cast-track,
+    .pr-content-view .pr-related-movies-track,
+    .pr-content-view .pr-related-content-track{
+      overflow-anchor:none;
+    }
+
     .pr-content-view .pr-episode-list,
     .pr-content-view .pr-news-list{
       gap:0 !important;
@@ -33,7 +88,6 @@
       border-bottom:none !important;
     }
 
-    /* Episode play icon should appear only on click */
     .pr-content-view .pr-episode-thumb .pr-play-overlay{
       opacity:0 !important;
       transform:scale(.92) !important;
@@ -45,7 +99,6 @@
       transform:scale(1) !important;
     }
 
-    /* Duration inside thumbnail (trailers + soundtrack) */
     .pr-content-view .pr-thumb-duration{
       position:absolute;
       right:6px;
@@ -61,7 +114,6 @@
       letter-spacing:.2px;
     }
 
-    /* 10px corners for trailers / soundtrack / related posters */
     .pr-content-view .pr-trailer-card,
     .pr-content-view .pr-soundtrack-card,
     .pr-content-view .pr-related-card{
@@ -76,12 +128,10 @@
       overflow:hidden !important;
     }
 
-    /* News description = 3 lines */
     .pr-content-view .pr-news-desc{
       -webkit-line-clamp:3 !important;
     }
 
-    /* Cast size +2px */
     .pr-content-view .pr-cast-card__name{
       font-size:9px !important;
     }
@@ -90,7 +140,6 @@
       font-size:7px !important;
     }
 
-    /* Share button icon */
     .pr-content-view .pr-share-btn{
       display:inline-grid;
       place-items:center;
@@ -101,7 +150,6 @@
       line-height:1;
     }
 
-    /* Related content: image only, 5:8 */
     .pr-content-view .pr-related-card__thumb{
       aspect-ratio:5/8 !important;
     }
@@ -172,31 +220,10 @@
     return a;
   };
 
-  const chunkPageNumbers = (totalPages, currentPage) => {
-    if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
-
-    const items = [1];
-    let left = Math.max(2, currentPage - 1);
-    let right = Math.min(totalPages - 1, currentPage + 1);
-
-    if (currentPage <= 3) {
-      left = 2;
-      right = 4;
-    } else if (currentPage >= totalPages - 2) {
-      left = totalPages - 3;
-      right = totalPages - 1;
-    }
-
-    if (left > 2) items.push('...');
-    for (let i = left; i <= right; i++) items.push(i);
-    if (right < totalPages - 1) items.push('...');
-    items.push(totalPages);
-    return items;
-  };
-
-  const safeScrollTo = (el) => {
+  const scrollToElementTop = (el) => {
     if (!el) return;
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const top = Math.max(0, window.pageYOffset + el.getBoundingClientRect().top - 8);
+    window.scrollTo({ top, behavior: 'smooth' });
   };
 
   const toast = (() => {
@@ -277,8 +304,6 @@
   };
 
   window.PRIVE_SERIES_META = pageMeta;
-
-  document.title = pageMeta.title ? `${pageMeta.title} | ${document.title.split('|').slice(-1)[0]?.trim() || document.title}` : document.title;
 
   const contentCastSeed = $$('.content-cast-member', meta).map(el => ({
     id: text('.cc-id', el),
@@ -442,7 +467,10 @@
       if (pageMeta.description.length <= 180) {
         aboutToggle.classList.add('pr-is-hidden');
       } else {
-        aboutToggle.addEventListener('click', () => {
+        aboutToggle.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+
           aboutText.classList.toggle('pr-is-expanded');
           aboutToggle.textContent = aboutText.classList.contains('pr-is-expanded') ? 'Read Less' : 'Read More';
         });
@@ -452,8 +480,6 @@
 
   /* ---------------------------------------------------------
      CREDITS
-     - channel and production house can be linked
-     - about section cast only names, no roles
   --------------------------------------------------------- */
   if (creditsList) {
     const rows = [];
@@ -508,7 +534,7 @@
       const castHtml = castNames.map(n => escapeHtml(n)).join(', ');
       rows.push({
         label: 'Cast',
-        value: `${castHtml}${contentSeedMembers.length > 4 ? ` <a href="#prCastSection" class="pr-viewmore-link" id="prCastViewMore">View More</a>` : ''}`
+        value: `${castHtml}${contentSeedMembers.length > 4 ? ` <a href="javascript:void(0)" class="pr-viewmore-link" id="prCastViewMore">View More</a>` : ''}`
       });
     }
 
@@ -521,14 +547,19 @@
 
     const viewMore = document.getElementById('prCastViewMore');
     if (viewMore) {
+      viewMore.setAttribute('href', 'javascript:void(0)');
       viewMore.addEventListener('click', (e) => {
         e.preventDefault();
+        e.stopPropagation();
+
         if (castSection) {
-          safeScrollTo(castSection);
           castSection.classList.remove('pr-glow');
           void castSection.offsetWidth;
           castSection.classList.add('pr-glow');
           setTimeout(() => castSection.classList.remove('pr-glow'), 1800);
+
+          // Scroll only on explicit click.
+          scrollToElementTop(castSection);
         }
       });
     }
@@ -675,13 +706,14 @@
   };
 
   /* ---------------------------------------------------------
-     PRESET DATA SUPPORT (optional)
+     PRESET DATA SUPPORT
   --------------------------------------------------------- */
   const pageData = getPageData();
   const getPreset = (key) => Array.isArray(pageData?.[key]) ? pageData[key] : [];
 
   /* ---------------------------------------------------------
      SEASON MENU
+     NOTE: no auto scroll here anymore
   --------------------------------------------------------- */
   const buildSeasonMenu = () => {
     if (!seasonTrack || !seasonSection) return;
@@ -710,20 +742,13 @@
       </a>
     `).join('');
 
-    const activeBtn = seasonTrack.querySelector('.pr-season-btn.is-active');
-    if (activeBtn) {
-      requestAnimationFrame(() => {
-        try {
-          activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        } catch (_) {}
-      });
-    }
+    // Intentionally no scrollIntoView here.
   };
 
   buildSeasonMenu();
 
   /* ---------------------------------------------------------
-     GENERIC RENDER HELPERS
+     ITEM INTERACTIONS
   --------------------------------------------------------- */
   const bindItemInteractions = (container = document) => {
     $$('.pr-episode-item, .pr-trailer-card, .pr-soundtrack-card, .pr-cast-card, .pr-news-item, .pr-related-card', container).forEach(el => {
@@ -731,19 +756,18 @@
       el.dataset.bound = '1';
 
       el.addEventListener('click', (e) => {
+        const href = el.getAttribute('href') || '';
+
         el.classList.add('is-active');
         clearTimeout(el._activeTimer);
         el._activeTimer = setTimeout(() => el.classList.remove('is-active'), 240);
 
-        // Episodes: show play icon only on click, then navigate
-        if (el.classList.contains('pr-episode-item')) {
-          const href = el.getAttribute('href');
-          if (href && href !== '#') {
-            e.preventDefault();
-            setTimeout(() => {
-              location.href = href;
-            }, 160);
-          }
+        if (href && href !== '#' && !href.startsWith('javascript:')) {
+          e.preventDefault();
+          e.stopPropagation();
+          setTimeout(() => {
+            location.href = href;
+          }, 120);
         }
       }, { passive: false });
     });
@@ -757,12 +781,16 @@
   const animateReplace = (container, html, direction = 'left') => {
     if (!container) return;
 
+    const scrollX = window.pageXOffset;
+    const scrollY = window.pageYOffset;
+
     const outX = direction === 'left' ? '-18px' : '18px';
     const inX = direction === 'left' ? '18px' : '-18px';
 
     if (!container.innerHTML) {
       container.innerHTML = html;
       bindItemInteractions(container);
+      window.requestAnimationFrame(() => window.scrollTo(scrollX, scrollY));
       return;
     }
 
@@ -782,6 +810,10 @@
         container.style.transition = 'transform .24s ease, opacity .24s ease';
         container.style.transform = 'translateX(0)';
         container.style.opacity = '1';
+
+        requestAnimationFrame(() => {
+          window.scrollTo(scrollX, scrollY);
+        });
       });
     }, 150);
   };
@@ -809,24 +841,35 @@
     const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
 
     const render = (direction = animateDirection) => {
+      const scrollX = window.pageXOffset;
+      const scrollY = window.pageYOffset;
+
       const start = (currentPage - 1) * pageSize;
       const slice = items.slice(start, start + pageSize);
       const html = slice.map(itemRenderer).join('');
 
       animateReplace(container, html, direction);
+
       prevBtn.disabled = currentPage === 1;
       nextBtn.disabled = currentPage === totalPages;
 
-      safeScrollTo(sectionEl);
+      prevBtn.blur?.();
+      nextBtn.blur?.();
+
+      requestAnimationFrame(() => window.scrollTo(scrollX, scrollY));
     };
 
-    prevBtn.addEventListener('click', () => {
+    prevBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       if (currentPage <= 1) return;
       currentPage--;
       render('right');
     });
 
-    nextBtn.addEventListener('click', () => {
+    nextBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       if (currentPage >= totalPages) return;
       currentPage++;
       render('left');
@@ -836,7 +879,7 @@
   };
 
   /* ---------------------------------------------------------
-     BUILD ITEM MARKUP
+     MARKUP BUILDERS
   --------------------------------------------------------- */
   const buildEpisodeItem = (item) => `
     <a class="pr-episode-item" href="${escapeHtml(item.url || '#')}" aria-label="${escapeHtml(item.title || 'Episode')}">
@@ -918,10 +961,6 @@
 
   /* ---------------------------------------------------------
      CAST / CREW MATCHING
-     - Search and match by cc-id from label "castcrew"
-     - Link comes from actual matched post permalink
-     - AI badge from castcrew post cc-ai
-     - Image fallback: content seed -> matched post -> default profile
   --------------------------------------------------------- */
   const matchCastCrew = (castcrewPosts) => {
     const postMap = new Map();
@@ -958,7 +997,7 @@
   };
 
   /* ---------------------------------------------------------
-     LOAD DATA (preset if present, else fetch from feeds)
+     LOAD FEEDS
   --------------------------------------------------------- */
   const labelPromises = {
     episodes: getPreset('episodes').length ? Promise.resolve(getPreset('episodes')) : fetchLabelPosts(pageMeta.episodeLabel),
@@ -1060,7 +1099,7 @@
       }));
 
     /* ---------------------------------------------------------
-       EMPTY SECTION HIDE
+       EMPTY HIDE
     --------------------------------------------------------- */
     if (!episodes.length) episodesSection?.classList.add('pr-is-hidden');
     if (!trailers.length) trailersSection?.classList.add('pr-is-hidden');
@@ -1069,10 +1108,7 @@
     if (!news.length) newsSection?.classList.add('pr-is-hidden');
 
     /* ---------------------------------------------------------
-       RENDER EPISODES
-       - Arrow pagination only
-       - 5 items per page
-       - click shows play icon and then navigates
+       PAGERS
     --------------------------------------------------------- */
     createArrowPager({
       items: episodes,
@@ -1084,12 +1120,6 @@
       itemRenderer: buildEpisodeItem
     });
 
-    /* ---------------------------------------------------------
-       RENDER TRAILERS
-       - Arrow pagination only
-       - 4 items per page
-       - duration inside thumb bottom-right
-    --------------------------------------------------------- */
     createArrowPager({
       items: trailers,
       pageSize: 4,
@@ -1100,12 +1130,6 @@
       itemRenderer: buildTrailerCard
     });
 
-    /* ---------------------------------------------------------
-       RENDER SOUNDTRACK
-       - Arrow pagination only
-       - 4 items per page
-       - duration inside thumb bottom-right
-    --------------------------------------------------------- */
     createArrowPager({
       items: soundtrack,
       pageSize: 4,
@@ -1116,13 +1140,6 @@
       itemRenderer: buildSoundtrackCard
     });
 
-    /* ---------------------------------------------------------
-       RENDER CAST & CREW
-       - Arrow pagination only
-       - 4 items per page
-       - cc-ai badge from matched castcrew post
-       - link from matched castcrew post permalink
-    --------------------------------------------------------- */
     createArrowPager({
       items: castcrew,
       pageSize: 4,
@@ -1133,13 +1150,6 @@
       itemRenderer: buildCastCard
     });
 
-    /* ---------------------------------------------------------
-       RENDER NEWS
-       - Arrow pagination only
-       - 5 items per page
-       - 3-line description
-       - one-line divider style
-    --------------------------------------------------------- */
     createArrowPager({
       items: news,
       pageSize: 5,
@@ -1152,11 +1162,6 @@
 
     /* ---------------------------------------------------------
        RELATED CONTENT
-       - Image only, no title / no genre
-       - 12 total items
-       - weighted by first 3 genres
-       - mix series + movies with 3:1 pattern
-       - displayed as a horizontal poster strip
     --------------------------------------------------------- */
     const currentGenres = (pageMeta.genres || []).filter(Boolean);
     const weightedGenres = currentGenres.length
@@ -1241,14 +1246,5 @@
     hideIfEmpty(castSection, castTrack);
     hideIfEmpty(newsSection, newsList);
     hideIfEmpty(relatedSection, relatedTrack);
-
-    /* ---------------------------------------------------------
-       SEASON BUTTON LINKS
-    --------------------------------------------------------- */
-    $$('.pr-season-btn', seasonTrack || document).forEach(btn => {
-      btn.addEventListener('click', () => {
-        // Native anchor navigation handles the season switch.
-      });
-    });
   });
 })();
