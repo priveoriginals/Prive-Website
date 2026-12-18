@@ -42,14 +42,33 @@
     );
   };
 
+  const extractAdUrlFromHtml = (html) => {
+    if (!html) return '';
+
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+
+    const adUrlNode =
+      doc.querySelector('.ad-url a') ||
+      doc.querySelector('a.ad-url') ||
+      doc.querySelector('.ad-url');
+
+    if (!adUrlNode) return '';
+
+    const href = adUrlNode.getAttribute?.('href') || '';
+    const text = adUrlNode.textContent || '';
+
+    return absUrl(href || text);
+  };
+
   const parseFeedEntry = (entry) => {
     const title = normalize(entry?.title?.$t || '');
-    const permalink = absUrl(getAltLink(entry));
+    const fallbackPermalink = absUrl(getAltLink(entry));
 
     const mediaThumb = absUrl(entry?.media$thumbnail?.url || '');
 
     const html = entry?.content?.$t || entry?.summary?.$t || '';
     const htmlImage = extractImageFromHtml(html);
+    const adUrl = extractAdUrlFromHtml(html);
 
     const image =
       htmlImage ||
@@ -58,7 +77,7 @@
 
     return {
       title,
-      permalink,
+      permalink: adUrl || fallbackPermalink,
       image,
     };
   };
