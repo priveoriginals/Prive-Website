@@ -339,8 +339,8 @@ color:#fff;
 }
 
 .pr-originals-cat-btn.pr-active{
-background:linear-gradient(135deg, var(--pr-purple), var(--pr-pink));
-color:#fff;
+  background:linear-gradient(135deg,#8A2BE2,#E600A8);
+  color:#fff;
 }
 
 /* Genre panel attached under category */
