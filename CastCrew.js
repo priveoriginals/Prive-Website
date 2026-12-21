@@ -12,10 +12,8 @@
 
   const DOM = {
     page: document.querySelector(".pr-cast-view-page"),
-    pageMeta: document.getElementById("page-meta"),
     castMeta: document.getElementById("cast-view-meta"),
 
-    hero: document.querySelector(".pr-cast-hero"),
     heroBannerWrap: document.querySelector(".pr-cast-hero__banner-wrap"),
     heroBanner: document.querySelector(".pr-cast-hero__banner"),
     heroProfile: document.querySelector(".pr-cast-hero__photo"),
@@ -245,8 +243,14 @@
 
   function ensureHref(linkEl, href) {
     if (!linkEl) return;
-    if (href) linkEl.href = href;
-    else linkEl.removeAttribute("href");
+
+    href = cleanText(href);
+
+    if (href) {
+        linkEl.setAttribute("href", href);
+    } else {
+        linkEl.setAttribute("href", "#");
+    }
   }
 
   function decodeHtmlEntities(text) {
@@ -258,11 +262,6 @@
   function stripHtml(html) {
     const doc = parseHtml(html || "");
     return cleanText(doc.body.textContent);
-  }
-
-  function getUrlParam(name) {
-    const url = new URL(window.location.href);
-    return cleanText(url.searchParams.get(name));
   }
 
   async function fetchJson(url) {
@@ -279,13 +278,17 @@
   }
 
   function normalizeEntry(entry) {
-    const link = (entry.link || []).find((l) => l.rel === "alternate")?.href || "";
+    const link =
+      (entry.link || []).find((l) => l.rel === "alternate")?.href ||
+      (entry.link || []).find((l) => l.rel === "self")?.href ||
+      "";
+
     const contentHtml = cleanText(entry.content?.$t || entry.summary?.$t || "");
     const labels = (entry.category || []).map((c) => cleanText(c.term)).filter(Boolean);
 
     return {
       title: cleanText(entry.title?.$t),
-      url: link,
+      url: link, // Blogger post URL
       published: cleanText(entry.published?.$t),
       updated: cleanText(entry.updated?.$t),
       labels,
@@ -460,7 +463,7 @@
       profession: getText(doc, ".cc-profession"),
       type: getText(doc, ".cc-type"),
       photo: getCastPhoto(doc),
-      url: entry.url,
+      url: entry.url, // Blogger post URL, not metadata
       newsLabel: getText(doc, ".cc-news-label"),
       ai: normalizeId(getText(doc, ".cc-ai")) === "yes",
       raw: entry,
@@ -594,20 +597,21 @@
     const card = getTemplate(DOM.templates.related);
     if (!card) return null;
 
-    const link = card.querySelector(".pr-related-card");
+    // template root itself is the <a>
+    const link = card;
     const img = card.querySelector(".pr-related-card__img");
 
     ensureHref(link, profile.url);
 
     const photo = validField(profile.photo);
     if (photo) {
-      img.src = photo;
-      img.alt = profile.name || "";
-      img.style.display = "";
+        img.src = photo;
+        img.alt = profile.name || "";
+        img.style.display = "";
     } else {
-      img.removeAttribute("src");
-      img.alt = profile.name || "";
-      img.style.display = "none";
+        img.removeAttribute("src");
+        img.alt = profile.name || "";
+        img.style.display = "none";
     }
 
     return card;
@@ -678,7 +682,10 @@
       btn?.setAttribute("aria-selected", isActive ? "true" : "false");
     }
 
-    if (state.renderCursor[tabName] === 0 && (tabName === "series" ? state.seriesItems.length : state.moviesItems.length)) {
+    if (
+      state.renderCursor[tabName] === 0 &&
+      (tabName === "series" ? state.seriesItems.length : state.moviesItems.length)
+    ) {
       renderFilmographyTab(tabName, true);
     }
   }
@@ -907,7 +914,6 @@
       sideCol.className = "pr-cast-sidebar";
 
       layout.append(mainCol, sideCol);
-
       DOM.page.insertBefore(layout, about);
 
       mainCol.append(about, filmography);
@@ -934,21 +940,6 @@
       profileBox.style.gap = "18px";
       profileBox.style.maxWidth = "calc(100% - 40px)";
       profileBox.style.minWidth = "0";
-
-      DOM.heroProfile.style.width = "120px";
-      DOM.heroProfile.style.height = "120px";
-      DOM.heroProfile.style.aspectRatio = "1 / 1";
-      DOM.heroProfile.style.borderRadius = "10px";
-      DOM.heroProfile.style.overflow = "hidden";
-      DOM.heroProfile.style.flex = "0 0 auto";
-
-      DOM.heroContent.style.display = "flex";
-      DOM.heroContent.style.flexDirection = "column";
-      DOM.heroContent.style.alignItems = "flex-start";
-      DOM.heroContent.style.justifyContent = "flex-end";
-      DOM.heroContent.style.minWidth = "0";
-      DOM.heroContent.style.padding = "0";
-      DOM.heroContent.style.margin = "0";
     }
 
     if (DOM.heroBannerWrap) {
