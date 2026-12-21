@@ -792,6 +792,7 @@
         flex-direction:column;
         gap:32px;
         position:relative;
+        min-width:0;
     }
 
     .pr-cast-hero{
@@ -799,16 +800,44 @@
     }
 
     .pr-cast-hero__profile-box{
-        left:20px;
-        right:20px;
-        bottom:20px;
-        gap:18px;
-        max-width:calc(100% - 40px);
+        left:32px;
+        right:28px;
+        bottom:28px;
+        gap:22px;
+        max-width:calc(100% - 60px);
+        align-items:flex-end;
     }
 
     .pr-cast-hero__photo{
-        width:120px;
-        height:120px;
+        width:150px;
+        height:150px;
+        flex:0 0 auto;
+    }
+
+    .pr-cast-hero__content{
+        min-width:0;
+        flex:1;
+    }
+
+    .pr-cast-hero__name{
+        font-size:42px;
+        line-height:1.06;
+        margin-bottom:8px;
+    }
+
+    .pr-cast-hero__profession{
+        font-size:20px;
+        margin-bottom:16px;
+    }
+
+    .pr-cast-hero__socials{
+        gap:12px;
+    }
+
+    .pr-social-link{
+        width:46px;
+        height:46px;
+        font-size:19px;
     }
 }
 
@@ -843,7 +872,6 @@
         grid-auto-columns:calc((100% - 12px) / 2);
     }
 }
-
 /* ------------------------------
    MOBILE
 ------------------------------ */
