@@ -514,10 +514,10 @@
 
 .pr-side-item__thumb-wrap{
   position:relative;
-  flex:0 0 128px;
-  width:128px;
+  flex:0 0 140px;
+  width:140px;
   aspect-ratio:16 / 9;
-  border-radius:8px;
+  border-radius:5px;
   overflow:hidden;
   background:#111827;
 }
