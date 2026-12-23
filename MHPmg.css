@@ -1,0 +1,501 @@
+/* =========================================
+PRIVE MUSIC BROWSER MODULE
+Place below category nav/subnav rows
+Handles:
+
+- Album | Video toggle
+- 3-column grid
+- Album cards
+- Video cards
+- OTT style pagination
+- Smooth state transitions
+  ========================================= */
+
+.pr-music-browser{
+width:100%;
+min-width:0;
+display:flex;
+flex-direction:column;
+gap:16px;
+margin-top:18px;
+}
+
+/* ======================================================
+TYPE TOGGLE (Album | Video)
+====================================================== */
+
+.pr-music-browser__typebar{
+display:flex;
+align-items:center;
+gap:10px;
+width:100%;
+overflow-x:auto;
+overflow-y:hidden;
+white-space:nowrap;
+padding:0 2px 2px;
+scrollbar-width:none;
+-ms-overflow-style:none;
+}
+
+.pr-music-browser__typebar::-webkit-scrollbar{
+display:none;
+}
+
+.pr-music-browser__typelink{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
+
+height:40px;
+padding:0 16px;
+border-radius:999px;
+
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+color:var(--pr-text-light, #B7C0D1);
+
+font-size:.92rem;
+font-weight:600;
+line-height:1;
+
+transition:
+    background .2s ease,
+    color .2s ease,
+    border-color .2s ease,
+    transform .2s ease,
+    box-shadow .2s ease;
+
+}
+
+.pr-music-browser__typelink:hover{
+color:#fff;
+background:rgba(138,43,226,.14);
+border-color:rgba(138,43,226,.28);
+transform:translateY(-1px);
+}
+
+.pr-music-browser__typelink.pr-is-active{
+color:#fff;
+background:linear-gradient(135deg, #8A2BE2, #E600A8);
+border-color:transparent;
+box-shadow:0 10px 24px rgba(138,43,226,.22);
+}
+
+/* ======================================================
+GRID WRAP
+====================================================== */
+
+.pr-music-browser__gridwrap{
+width:100%;
+min-width:0;
+}
+
+.pr-music-browser__grid{
+display:grid;
+grid-template-columns:repeat(3, minmax(0, 1fr));
+gap:16px;
+width:100%;
+min-width:0;
+}
+
+/* Grid state helpers for JS animations */
+.pr-music-browser__grid.is-leaving{
+opacity:0;
+transform:translateX(-24px);
+transition:opacity .18s ease, transform .18s ease;
+}
+
+.pr-music-browser__grid.is-entering{
+opacity:1;
+transform:translateX(0);
+transition:opacity .22s ease, transform .22s ease;
+}
+
+.pr-music-browser__grid.is-loading{
+pointer-events:none;
+}
+
+/* ======================================================
+CARD BASE
+JS should render either album or video cards
+Recommended structure:
+.pr-music-browser__card
+.pr-music-browser__card-link
+.pr-music-browser__thumb
+.pr-music-browser__body
+====================================================== */
+
+.pr-music-browser__card{
+min-width:0;
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.pr-music-browser__card-link{
+display:block;
+color:inherit;
+text-decoration:none;
+min-width:0;
+}
+
+.pr-music-browser__thumb{
+position:relative;
+width:100%;
+overflow:hidden;
+background:#111;
+min-width:0;
+}
+
+.pr-music-browser__thumb img{
+display:block;
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:center;
+}
+
+/* ======================================================
+ALBUM CARD
+
+- 4:5 image
+- top corners 7px only
+- bottom fade in page bg
+- title white 500
+- tracks dull white 300
+  ====================================================== */
+
+.pr-music-browser__card[data-type="album"]{
+display:flex;
+flex-direction:column;
+}
+
+.pr-music-browser__card[data-type="album"] .pr-music-browser__thumb{
+aspect-ratio:4 / 5;
+border-radius:7px 7px 0 0;
+}
+
+.pr-music-browser__card[data-type="album"] .pr-music-browser__thumb::after{
+content:"";
+position:absolute;
+left:0;
+right:0;
+bottom:0;
+height:38%;
+background:linear-gradient(
+to top,
+#0D1624 0%,
+rgba(13,22,36,.88) 18%,
+rgba(13,22,36,.50) 48%,
+rgba(13,22,36,0) 100%
+);
+pointer-events:none;
+}
+
+.pr-music-browser__body{
+display:flex;
+flex-direction:column;
+gap:4px;
+padding:0 2px;
+min-width:0;
+}
+
+.pr-music-browser__title{
+margin:0;
+color:#fff;
+font-size:1rem;
+line-height:1.25;
+font-weight:500;
+letter-spacing:.1px;
+min-width:0;
+overflow:hidden;
+text-overflow:ellipsis;
+display:-webkit-box;
+-webkit-line-clamp:2;
+-webkit-box-orient:vertical;
+}
+
+.pr-music-browser__subtext{
+margin:0;
+color:rgba(255,255,255,.72);
+font-size:calc(1rem - 2px);
+line-height:1.25;
+font-weight:300;
+min-width:0;
+overflow:hidden;
+text-overflow:ellipsis;
+display:-webkit-box;
+-webkit-line-clamp:1;
+-webkit-box-orient:vertical;
+}
+
+/* Optional album meta line */
+.pr-music-browser__meta-line{
+margin:0;
+color:rgba(255,255,255,.62);
+font-size:calc(1rem - 2px);
+line-height:1.25;
+font-weight:300;
+}
+
+/* ======================================================
+VIDEO CARD
+
+- 16:9 image
+- duration bottom-right
+- content title purple, 2px smaller than video title, 300 weight
+- video title white 500
+- artists 6px, dull white, 200 weight
+  ====================================================== */
+
+.pr-music-browser__card[data-type="video"] .pr-music-browser__thumb{
+aspect-ratio:16 / 9;
+border-radius:7px 7px 0 0;
+}
+
+.pr-music-browser__card[data-type="video"] .pr-music-browser__thumb::after{
+content:"";
+position:absolute;
+left:0;
+right:0;
+bottom:0;
+height:30%;
+background:linear-gradient(
+to top,
+#0D1624 0%,
+rgba(13,22,36,.75) 25%,
+rgba(13,22,36,0) 100%
+);
+pointer-events:none;
+}
+
+.pr-music-browser__duration{
+position:absolute;
+right:8px;
+bottom:8px;
+z-index:2;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:3px 7px;
+border-radius:4px;
+background:rgba(0,0,0,.75);
+color:#fff;
+font-size:.72rem;
+line-height:1;
+font-weight:500;
+}
+
+.pr-music-browser__card[data-type="video"] .pr-music-browser__content-title{
+margin:0;
+color:var(--pr-purple, #8A2BE2);
+font-size:calc(1rem - 2px);
+line-height:1.25;
+font-weight:300;
+}
+
+.pr-music-browser__card[data-type="video"] .pr-music-browser__title{
+margin:0;
+color:#fff;
+font-size:1rem;
+line-height:1.25;
+font-weight:500;
+}
+
+.pr-music-browser__artists{
+display:flex;
+flex-wrap:wrap;
+gap:4px;
+margin:0;
+padding:0;
+min-width:0;
+}
+
+.pr-music-browser__artist{
+color:rgba(255,255,255,.72);
+font-size:6px;
+line-height:1.2;
+font-weight:200;
+white-space:nowrap;
+}
+
+/* ======================================================
+EMPTY / NO DATA STATE
+====================================================== */
+
+.pr-music-browser__grid:empty{
+min-height:0;
+}
+
+/* ======================================================
+PAGINATION
+OTT / YouTube style
+Same layout desktop + mobile
+====================================================== */
+
+.pr-music-browser__pagination{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+width:100%;
+min-width:0;
+margin-top:6px;
+}
+
+.pr-music-browser__page{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+height:40px;
+min-width:92px;
+padding:0 14px;
+border-radius:999px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+color:var(--pr-text-light, #B7C0D1);
+font-size:.92rem;
+font-weight:600;
+text-decoration:none;
+transition:
+background .2s ease,
+color .2s ease,
+border-color .2s ease,
+transform .2s ease,
+box-shadow .2s ease;
+}
+
+.pr-music-browser__page:hover{
+color:#fff;
+background:rgba(138,43,226,.14);
+border-color:rgba(138,43,226,.28);
+transform:translateY(-1px);
+}
+
+.pr-music-browser__page.pr-disabled{
+opacity:.45;
+pointer-events:none;
+}
+
+.pr-music-browser__pages{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+min-width:0;
+flex-wrap:wrap;
+}
+
+.pr-music-browser__page-number,
+.pr-music-browser__ellipsis{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+height:40px;
+min-width:40px;
+padding:0 12px;
+border-radius:999px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+color:var(--pr-text-light, #B7C0D1);
+font-size:.92rem;
+font-weight:600;
+text-decoration:none;
+transition:
+background .2s ease,
+color .2s ease,
+border-color .2s ease,
+transform .2s ease,
+box-shadow .2s ease;
+}
+
+.pr-music-browser__page-number:hover{
+color:#fff;
+background:rgba(138,43,226,.14);
+border-color:rgba(138,43,226,.28);
+transform:translateY(-1px);
+}
+
+.pr-music-browser__page-number.pr-is-active{
+color:#fff;
+background:linear-gradient(135deg, #8A2BE2, #E600A8);
+border-color:transparent;
+box-shadow:0 10px 24px rgba(138,43,226,.22);
+}
+
+.pr-music-browser__ellipsis{
+pointer-events:none;
+opacity:.75;
+min-width:30px;
+padding:0 8px;
+}
+
+/* ======================================================
+RESPONSIVE
+====================================================== */
+
+@media (max-width: 1100px){
+.pr-music-browser__grid{
+grid-template-columns:repeat(2, minmax(0, 1fr));
+}
+
+.pr-music-browser__page{
+    min-width:84px;
+}
+
+}
+
+@media (max-width: 768px){
+.pr-music-browser{
+gap:14px;
+margin-top:16px;
+}
+
+.pr-music-browser__grid{
+    grid-template-columns:repeat(1, minmax(0, 1fr));
+    gap:14px;
+}
+
+.pr-music-browser__typelink{
+    height:38px;
+    padding:0 14px;
+    font-size:.9rem;
+}
+
+.pr-music-browser__pagination{
+    gap:10px;
+}
+
+.pr-music-browser__page{
+    min-width:82px;
+    height:38px;
+    font-size:.9rem;
+}
+
+.pr-music-browser__page-number,
+.pr-music-browser__ellipsis{
+    height:38px;
+    min-width:38px;
+    font-size:.9rem;
+}
+
+}
+
+@media (max-width: 480px){
+.pr-music-browser__page{
+min-width:76px;
+padding:0 12px;
+}
+
+.pr-music-browser__page-number,
+.pr-music-browser__ellipsis{
+    min-width:36px;
+    padding:0 10px;
+}
+
+.pr-music-browser__card[data-type="video"] .pr-music-browser__artist{
+    font-size:6px;
+}
+
+}
