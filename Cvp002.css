@@ -1,0 +1,753 @@
+/* ==================================================
+   PRIVÉ CHANNEL VIEW PAGE
+   Prefix: pr-channel-*
+   Depends on global variables:
+   --pr-bg, --pr-surface, --pr-surface-2, --pr-border,
+   --pr-purple, --pr-pink, --pr-muted, --pr-text
+   ================================================== */
+
+.pr-channel-view{
+  padding:0 0 56px;
+  min-width:0;
+}
+
+/* ==================================================
+   HERO
+   ================================================== */
+
+.pr-channel-hero{
+  position:relative;
+  width:100%;
+  min-height:clamp(300px, 42vw, 560px);
+  overflow:hidden;
+  background:var(--pr-bg);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.pr-channel-hero__banner{
+  position:absolute;
+  inset:0;
+}
+
+.pr-channel-hero__banner-image{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  transform:scale(1.01);
+}
+
+.pr-channel-hero__overlay{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(180deg, rgba(13,22,36,.05) 0%, rgba(13,22,36,.28) 45%, rgba(13,22,36,.90) 100%),
+    linear-gradient(90deg, rgba(13,22,36,.18) 0%, rgba(13,22,36,.05) 35%, rgba(13,22,36,.18) 100%);
+  pointer-events:none;
+}
+
+.pr-channel-hero__content{
+  position:relative;
+  z-index:2;
+  min-height:clamp(300px, 42vw, 560px);
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-start;
+  padding:clamp(18px, 3vw, 34px) 0;
+}
+
+.pr-channel-hero__brand{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  max-width:100%;
+  width:100%;
+}
+
+.pr-channel-hero__logo{
+  width:108px;
+  height:108px;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  border-radius:15px;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 16px 36px rgba(0,0,0,.34);
+  flex-shrink:0;
+  background:var(--pr-surface);
+}
+
+.pr-channel-hero__info{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.pr-channel-hero__name{
+  margin:0;
+  color:#fff;
+  font-size:clamp(1.7rem, 2.8vw, 3rem);
+  line-height:1.05;
+  font-weight:800;
+  letter-spacing:-.02em;
+  text-shadow:0 4px 20px rgba(0,0,0,.32);
+}
+
+.pr-channel-hero__category{
+  display:inline-flex;
+  align-items:center;
+  width:fit-content;
+  color:rgba(255,255,255,.78);
+  font-size:.98rem;
+  font-weight:500;
+  letter-spacing:.01em;
+  line-height:1.35;
+  text-shadow:0 2px 10px rgba(0,0,0,.24);
+}
+
+/* Hero on desktop: logo + text centered, but text stays to the right of logo */
+@media (min-width: 1025px){
+  .pr-channel-hero__content{
+    justify-content:center;
+  }
+
+  .pr-channel-hero__brand{
+    width:auto;
+    align-items:center;
+  }
+}
+
+/* Tablet: keep logo and text together on left-bottom, no drifting right */
+@media (min-width: 768px) and (max-width: 1024px){
+  .pr-channel-hero{
+    min-height:420px;
+  }
+
+  .pr-channel-hero__content{
+    align-items:flex-end;
+  }
+
+  .pr-channel-hero__brand{
+    justify-content:flex-start;
+    max-width:100%;
+  }
+
+  .pr-channel-hero__logo{
+    width:92px;
+    height:92px;
+  }
+
+  .pr-channel-hero__name{
+    font-size:2rem;
+  }
+
+  .pr-channel-hero__category{
+    font-size:.94rem;
+  }
+}
+
+/* Mobile: logo left, text right, smaller banner feel */
+@media (max-width: 767px){
+  .pr-channel-hero{
+    min-height:320px;
+  }
+
+  .pr-channel-hero__content{
+    min-height:320px;
+    padding:16px 0 18px;
+  }
+
+  .pr-channel-hero__brand{
+    gap:12px;
+    align-items:flex-end;
+  }
+
+  .pr-channel-hero__logo{
+    width:72px;
+    height:72px;
+    border-radius:15px;
+  }
+
+  .pr-channel-hero__name{
+    font-size:1.45rem;
+  }
+
+  .pr-channel-hero__category{
+    font-size:.84rem;
+    opacity:.94;
+  }
+}
+
+/* ==================================================
+   ABOUT
+   ================================================== */
+
+.pr-channel-about{
+  margin-top:18px;
+}
+
+.pr-channel-about__box{
+  background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));
+  border:1px solid var(--pr-border);
+  border-radius:22px;
+  padding:22px;
+  box-shadow:0 10px 26px rgba(0,0,0,.18);
+}
+
+.pr-section-title{
+  margin:0 0 10px;
+  color:#fff;
+  font-size:clamp(1.15rem, 1.8vw, 1.45rem);
+  line-height:1.2;
+  font-weight:800;
+}
+
+.pr-channel-about__text{
+  margin:0;
+  color:var(--pr-muted);
+  line-height:1.8;
+  font-size:1rem;
+  max-width:980px;
+}
+
+/* ==================================================
+   LAYOUT
+   ================================================== */
+
+.pr-channel-layout{
+  margin-top:18px;
+}
+
+.pr-channel-layout__grid{
+  display:grid;
+  grid-template-columns:minmax(0, 1.4fr) minmax(320px, .85fr);
+  gap:18px;
+  align-items:start;
+}
+
+.pr-channel-layout__main,
+.pr-channel-layout__sidebar{
+  min-width:0;
+}
+
+.pr-channel-layout__main{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+/* On tablet, stack sidebar below main */
+@media (max-width: 1100px){
+  .pr-channel-layout__grid{
+    grid-template-columns:1fr;
+  }
+}
+
+/* ==================================================
+   MODULE / SECTION HEADER
+   ================================================== */
+
+.pr-module,
+.pr-sidebar-section{
+  background:linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,.015));
+  border:1px solid var(--pr-border);
+  border-radius:22px;
+  box-shadow:0 10px 24px rgba(0,0,0,.16);
+}
+
+.pr-module{
+  padding:16px 16px 14px;
+}
+
+.pr-module__head,
+.pr-section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:14px;
+}
+
+.pr-module__title{
+  margin:0;
+  font-size:1.18rem;
+  line-height:1.2;
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+
+.pr-module__title a,
+.pr-section-link{
+  color:#fff;
+}
+
+.pr-view-all{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:#dacbff;
+  font-weight:700;
+  font-size:.95rem;
+  white-space:nowrap;
+  transition:transform .2s ease, color .2s ease, opacity .2s ease;
+}
+
+.pr-view-all:hover{
+  color:#fff;
+  transform:translateX(2px);
+}
+
+.pr-module__body{
+  min-width:0;
+}
+
+/* ==================================================
+   HORIZONTAL SCROLL ROW
+   ================================================== */
+
+.pr-hscroll{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding-bottom:8px;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(138,43,226,.65) transparent;
+}
+
+.pr-hscroll::-webkit-scrollbar{
+  height:8px;
+}
+
+.pr-hscroll::-webkit-scrollbar-track{
+  background:transparent;
+}
+
+.pr-hscroll::-webkit-scrollbar-thumb{
+  background:rgba(138,43,226,.55);
+  border-radius:999px;
+}
+
+/* ==================================================
+   BASE CARDS
+   ================================================== */
+
+.pr-card{
+  flex:0 0 auto;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;
+  background:rgba(255,255,255,.03);
+  box-shadow:0 8px 22px rgba(0,0,0,.18);
+  transition:transform .2s ease, border-color .2s ease, background .2s ease;
+  scroll-snap-align:start;
+}
+
+.pr-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(138,43,226,.28);
+  background:rgba(255,255,255,.045);
+}
+
+.pr-card__thumb{
+  position:relative;
+  overflow:hidden;
+  background:var(--pr-surface);
+}
+
+.pr-card__thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.pr-card__body{
+  padding:12px 12px 14px;
+}
+
+.pr-card__title{
+  color:#fff;
+  font-weight:700;
+  line-height:1.35;
+  font-size:.98rem;
+  margin:0;
+}
+
+.pr-card__meta{
+  color:var(--pr-muted);
+  font-size:.85rem;
+  line-height:1.45;
+  margin-top:6px;
+}
+
+/* ==================================================
+   CONTENT CARDS (IMAGE ONLY)
+   ================================================== */
+
+.pr-channel-section[data-type="content"] .pr-card{
+  width:170px;
+}
+
+.pr-channel-section[data-type="content"] .pr-card__thumb{
+  aspect-ratio:5 / 8;
+  border-radius:16px;
+}
+
+.pr-channel-section[data-type="content"] .pr-card__body{
+  display:none;
+}
+
+/* Desktop slightly larger content cards */
+@media (min-width: 1101px){
+  .pr-channel-section[data-type="content"] .pr-card{
+    width:190px;
+  }
+}
+
+/* ==================================================
+   ALBUM CARDS
+   ================================================== */
+
+.pr-channel-section[data-type="album"] .pr-card{
+  width:164px;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+}
+
+.pr-channel-section[data-type="album"] .pr-card__thumb{
+  aspect-ratio:4 / 5;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 8px 20px rgba(0,0,0,.18);
+}
+
+.pr-channel-section[data-type="album"] .pr-card__body{
+  padding:10px 2px 0;
+}
+
+.pr-channel-section[data-type="album"] .pr-card__title{
+  font-size:.95rem;
+}
+
+.pr-channel-section[data-type="album"] .pr-card__meta{
+  margin-top:4px;
+  font-size:.82rem;
+}
+
+/* ==================================================
+   VIDEO CARDS
+   ================================================== */
+
+.pr-channel-section[data-type="video"] .pr-card{
+  width:300px;
+}
+
+.pr-channel-section[data-type="video"] .pr-card__thumb{
+  aspect-ratio:16 / 9;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.pr-channel-section[data-type="video"] .pr-video-duration{
+  position:absolute;
+  right:8px;
+  bottom:8px;
+  z-index:2;
+  padding:4px 8px;
+  border-radius:8px;
+  background:rgba(0,0,0,.72);
+  color:#fff;
+  font-size:.74rem;
+  font-weight:700;
+  line-height:1;
+}
+
+.pr-channel-section[data-type="video"] .pr-card__body{
+  padding:10px 12px 13px;
+}
+
+.pr-channel-section[data-type="video"] .pr-card__meta{
+  margin-top:0;
+  margin-bottom:5px;
+  font-size:.8rem;
+}
+
+.pr-channel-section[data-type="video"] .pr-card__title{
+  font-size:.98rem;
+  line-height:1.4;
+}
+
+/* Mobile video cards smaller */
+@media (max-width: 767px){
+  .pr-channel-section[data-type="video"] .pr-card{
+    width:242px;
+  }
+}
+
+@media (max-width: 480px){
+  .pr-channel-section[data-type="video"] .pr-card{
+    width:214px;
+  }
+
+  .pr-channel-section[data-type="video"] .pr-card__body{
+    padding:10px 10px 12px;
+  }
+
+  .pr-channel-section[data-type="video"] .pr-card__title{
+    font-size:.92rem;
+  }
+}
+
+/* ==================================================
+   NEWS LIST
+   ================================================== */
+
+.pr-channel-section[data-type="news"] .pr-news-list{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.pr-channel-section[data-type="news"] .pr-news-item{
+  display:grid;
+  grid-template-columns:96px minmax(0, 1fr);
+  gap:12px;
+  align-items:start;
+  border-radius:18px;
+  padding:10px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.08);
+  transition:transform .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.pr-channel-section[data-type="news"] .pr-news-item:hover{
+  transform:translateY(-1px);
+  border-color:rgba(138,43,226,.28);
+  background:rgba(255,255,255,.04);
+}
+
+.pr-channel-section[data-type="news"] .pr-news-thumb{
+  position:relative;
+  aspect-ratio:4 / 5;
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--pr-surface);
+  flex-shrink:0;
+}
+
+.pr-channel-section[data-type="news"] .pr-news-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.pr-channel-section[data-type="news"] .pr-news-badge{
+  position:absolute;
+  left:8px;
+  top:8px;
+  z-index:2;
+  padding:4px 7px;
+  border-radius:999px;
+  background:rgba(0,0,0,.72);
+  color:#fff;
+  font-size:.66rem;
+  font-weight:700;
+  line-height:1;
+}
+
+.pr-channel-section[data-type="news"] .pr-news-content{
+  min-width:0;
+}
+
+.pr-channel-section[data-type="news"] .pr-news-title{
+  color:#fff;
+  font-size:.98rem;
+  line-height:1.45;
+  font-weight:700;
+  margin-bottom:6px;
+}
+
+.pr-channel-section[data-type="news"] .pr-news-desc{
+  color:var(--pr-muted);
+  font-size:.85rem;
+  line-height:1.55;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  margin-bottom:8px;
+}
+
+.pr-channel-section[data-type="news"] .pr-news-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  color:#c9ccda;
+  font-size:.76rem;
+}
+
+@media (max-width: 560px){
+  .pr-channel-section[data-type="news"] .pr-news-item{
+    grid-template-columns:82px minmax(0, 1fr);
+  }
+}
+
+/* ==================================================
+   RELATED CHANNELS
+   ================================================== */
+
+.pr-channel-related{
+  margin-top:18px;
+}
+
+.pr-channel-section[data-type="channel"] .pr-card{
+  width:220px;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+}
+
+.pr-channel-section[data-type="channel"] .pr-card__thumb{
+  aspect-ratio:16 / 9;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 8px 20px rgba(0,0,0,.18);
+}
+
+.pr-channel-section[data-type="channel"] .pr-card__body{
+  display:none;
+}
+
+@media (max-width: 767px){
+  .pr-channel-section[data-type="channel"] .pr-card{
+    width:180px;
+  }
+}
+
+/* ==================================================
+   SIDEBAR
+   ================================================== */
+
+.pr-channel-layout__sidebar{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+@media (min-width: 1101px){
+  .pr-channel-layout__sidebar{
+    position:sticky;
+    top:88px;
+    align-self:start;
+  }
+}
+
+/* Ad placeholder only, no special CSS beyond box */
+.pr-sidebar-ad{
+  min-height:250px;
+  border-radius:22px;
+  border:1px dashed rgba(255,255,255,.12);
+  background:rgba(255,255,255,.02);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--pr-muted);
+  font-size:.9rem;
+}
+
+/* Sidebar sections use same module body style, but slightly tighter */
+.pr-sidebar-section{
+  padding:14px 14px 12px;
+}
+
+.pr-sidebar-section .pr-module__title{
+  font-size:1.02rem;
+}
+
+.pr-sidebar-section[data-type="content"] .pr-card{
+  width:146px;
+}
+
+.pr-sidebar-section[data-type="content"] .pr-card__thumb{
+  aspect-ratio:5 / 8;
+  border-radius:14px;
+}
+
+.pr-sidebar-section[data-type="content"] .pr-card__body{
+  display:none;
+}
+
+.pr-sidebar-section[data-type="news"] .pr-news-item{
+  grid-template-columns:84px minmax(0, 1fr);
+  padding:8px;
+}
+
+.pr-sidebar-section[data-type="news"] .pr-news-thumb{
+  border-radius:12px;
+}
+
+/* ==================================================
+   EMPTY STATE
+   ================================================== */
+
+.pr-empty-state{
+  padding:18px;
+  text-align:center;
+  color:var(--pr-muted);
+  border:1px dashed rgba(255,255,255,.10);
+  border-radius:16px;
+  background:rgba(255,255,255,.02);
+}
+
+/* ==================================================
+   MOBILE / TABLET CLEANUP
+   ================================================== */
+
+@media (max-width: 767px){
+  .pr-channel-about__box{
+    padding:16px;
+    border-radius:18px;
+  }
+
+  .pr-module{
+    padding:14px 14px 12px;
+    border-radius:20px;
+  }
+
+  .pr-module__title{
+    font-size:1.08rem;
+  }
+
+  .pr-view-all{
+    font-size:.9rem;
+  }
+
+  .pr-channel-layout__grid{
+    gap:16px;
+  }
+}
+
+@media (max-width: 480px){
+  .pr-channel-hero__name{
+    font-size:1.35rem;
+  }
+
+  .pr-channel-hero__category{
+    font-size:.8rem;
+  }
+
+  .pr-channel-about__text{
+    font-size:.95rem;
+  }
+
+  .pr-module__head,
+  .pr-section-head{
+    margin-bottom:12px;
+  }
+}
