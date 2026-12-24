@@ -1,0 +1,370 @@
+/* ==================================================
+   CHANNEL VIEW PAGE
+   Prefix: pr-channel-
+   No boxed section panels
+================================================== */
+
+.pr-channel-page{
+    width:100%;
+    min-height:100vh;
+}
+
+/* =========================
+   HERO / BANNER
+========================= */
+
+.pr-channel-hero{
+    position:relative;
+    width:100%;
+    overflow:hidden;
+    margin-bottom:24px;
+}
+
+.pr-channel-hero__banner{
+    width:100%;
+    aspect-ratio:16/9;
+    position:relative;
+    overflow:hidden;
+    border-radius:0;
+}
+
+.pr-channel-banner-img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+}
+
+/* bottom fade over banner */
+.pr-channel-hero__banner::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:45%;
+    background:linear-gradient(
+        to bottom,
+        rgba(13,22,36,0) 0%,
+        rgba(13,22,36,.35) 35%,
+        rgba(13,22,36,.85) 70%,
+        #0D1624 100%
+    );
+    pointer-events:none;
+}
+
+.pr-channel-hero__info{
+    position:absolute;
+    left:20px;
+    right:20px;
+    bottom:18px;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.pr-channel-hero__logo{
+    width:74px;
+    height:74px;
+    min-width:74px;
+    object-fit:cover;
+    border-radius:15px;
+    display:block;
+    box-shadow:0 10px 24px rgba(0,0,0,.28);
+}
+
+.pr-channel-hero__text{
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.pr-channel-hero__name{
+    font-size:clamp(1.35rem, 3vw, 2.3rem);
+    font-weight:800;
+    line-height:1.1;
+    color:#fff;
+    margin:0;
+}
+
+.pr-channel-hero__category{
+    font-size:.95rem;
+    font-weight:500;
+    color:rgba(255,255,255,.78);
+    text-transform:capitalize;
+    letter-spacing:.2px;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.pr-channel-about{
+    margin-top:18px;
+    padding:0 20px;
+}
+
+.pr-section-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:10px;
+}
+
+.pr-section-title{
+    margin:0;
+    font-size:1.05rem;
+    font-weight:800;
+    color:#fff;
+}
+
+.pr-channel-about__text{
+    color:rgba(255,255,255,.78);
+    font-size:.96rem;
+    line-height:1.7;
+    max-width:980px;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.pr-channel-layout{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 0px;
+    gap:0;
+    margin-top:28px;
+    padding:0 20px 40px;
+}
+
+.pr-channel-main{
+    min-width:0;
+}
+
+.pr-channel-sidebar{
+    display:none;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.pr-channel-section,
+.pr-sidebar-section,
+.pr-channel-related{
+    margin-bottom:28px;
+}
+
+/* section headings will be inserted by JS later */
+.pr-channel-section__head,
+.pr-sidebar-section__head,
+.pr-channel-related__head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:12px;
+}
+
+.pr-channel-section__title,
+.pr-sidebar-section__title,
+.pr-channel-related__title{
+    font-size:1.2rem;
+    line-height:1.2;
+    font-weight:800;
+    color:#fff;
+    margin:0;
+}
+
+.pr-channel-section__viewall,
+.pr-sidebar-section__viewall,
+.pr-channel-related__viewall{
+    color:#8A2BE2;
+    font-weight:700;
+    font-size:.95rem;
+    white-space:nowrap;
+    text-decoration:none;
+}
+
+.pr-channel-section__viewall:hover,
+.pr-sidebar-section__viewall:hover,
+.pr-channel-related__viewall:hover{
+    color:#A966FF;
+}
+
+/* =========================
+   DEFAULT ITEM AREA
+   (JS future content)
+========================= */
+
+.pr-channel-section,
+.pr-sidebar-section,
+.pr-channel-related{
+    display:block;
+    background:none;
+    border:none;
+    padding:0;
+}
+
+/* horizontal rows for cards/collections */
+.pr-channel-section[data-type="content"],
+.pr-channel-section[data-type="video"],
+.pr-channel-section[data-type="channel"],
+.pr-sidebar-section[data-type="content"],
+.pr-sidebar-section[data-type="news"],
+.pr-channel-related[data-type="channel"]{
+    overflow:visible;
+}
+
+/* =========================
+   AD PLACEHOLDER
+========================= */
+
+.pr-sidebar-ad{
+    display:none;
+}
+
+/* =========================
+   RELATED CHANNELS
+========================= */
+
+.pr-channel-related{
+    padding:0 20px 44px;
+    margin-top:8px;
+}
+
+/* =========================
+   MOBILE / DESKTOP BEHAVIOR
+========================= */
+
+/* Mobile default */
+@media (max-width: 767px){
+
+    .pr-channel-hero__info{
+        align-items:flex-end;
+    }
+
+    .pr-channel-about{
+        padding:0 15px;
+    }
+
+    .pr-channel-layout{
+        padding:0 15px 36px;
+        grid-template-columns:1fr;
+    }
+
+    .pr-channel-related{
+        padding:0 15px 36px;
+    }
+
+    .pr-channel-hero__logo{
+        width:68px;
+        height:68px;
+        min-width:68px;
+        border-radius:15px;
+    }
+
+    .pr-channel-hero__name{
+        font-size:1.25rem;
+    }
+
+    .pr-channel-hero__category{
+        font-size:.92rem;
+    }
+}
+
+/* Desktop */
+@media (min-width: 768px){
+
+    .pr-channel-hero{
+        margin-bottom:28px;
+    }
+
+    .pr-channel-hero__banner{
+        aspect-ratio:16/6.2;
+    }
+
+    .pr-channel-hero__info{
+        left:50%;
+        transform:translateX(-50%);
+        max-width:1200px;
+        width:100%;
+        padding:0 20px;
+        bottom:22px;
+        align-items:center;
+        justify-content:flex-start;
+    }
+
+    .pr-channel-hero__logo{
+        width:92px;
+        height:92px;
+        min-width:92px;
+        border-radius:15px;
+    }
+
+    .pr-channel-hero__text{
+        gap:6px;
+    }
+
+    .pr-channel-hero__name{
+        font-size:2rem;
+    }
+
+    .pr-channel-hero__category{
+        font-size:1rem;
+    }
+
+    .pr-channel-about{
+        padding:0 20px;
+    }
+
+    .pr-channel-layout{
+        grid-template-columns:minmax(0, 1fr) 360px;
+        gap:28px;
+        align-items:start;
+    }
+
+    .pr-channel-sidebar{
+        display:block;
+        min-width:0;
+    }
+
+    .pr-sidebar-ad{
+        display:block;
+        margin-bottom:28px;
+    }
+
+    .pr-sidebar-ad__slot{
+        min-height:250px;
+    }
+
+    .pr-channel-related{
+        padding:0 20px 48px;
+    }
+}
+
+/* Large desktop */
+@media (min-width: 1200px){
+    .pr-channel-layout{
+        grid-template-columns:minmax(0, 1fr) 420px;
+    }
+}
+
+/* =========================
+   TEXT SAFETY
+========================= */
+
+.pr-channel-page h1,
+.pr-channel-page h2,
+.pr-channel-page h3,
+.pr-channel-page p{
+    margin-top:0;
+}
+
+.pr-channel-page a{
+    color:inherit;
+}
